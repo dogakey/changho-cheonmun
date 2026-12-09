@@ -2,7 +2,7 @@
 
 [한국어](README.ko.md)
 
-An analog watch face for the Garmin **Approach S70 47mm** with three dials inspired by Korean heritage. Each time the screen wakes, it moves on to the next dial.
+An analog watch face for Garmin watches with a 454×454 round AMOLED screen (Approach S70/S72 47mm, fēnix 8/9 47mm, epix Pro 51mm, Forerunner 965/970/570 47mm, Venu 3/4, MARQ Gen 3, D2 Mach 2, Descent Mk3i 51mm) with three dials inspired by Korean heritage. Each time the screen wakes, it moves on to the next dial.
 
 | Changho (paper window) | Angbu-ilgu (sundial) | Cheonmun (astronomical) |
 |---|---|---|

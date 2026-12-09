@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-가민 **Approach S70 47mm**용 아날로그 시계판입니다. 우리 옛것에서 따온 판 세 가지가 있고, 화면이 켜질 때마다 다음 판으로 넘어갑니다.
+454×454 원형 AMOLED 가민 시계(Approach S70·S72 47mm, fēnix 8·9 47mm, epix Pro 51mm, Forerunner 965·970·570 47mm, Venu 3·4, MARQ 3세대, D2 Mach 2, Descent Mk3i 51mm)용 아날로그 시계판입니다. 우리 옛것에서 따온 판 세 가지가 있고, 화면이 켜질 때마다 다음 판으로 넘어갑니다.
 
 | 창호 | 앙부일구 | 천문 |
 |---|---|---|
