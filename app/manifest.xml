@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <iq:application id="a4d8f2c1-7b3e-49a5-9c1d-5e8b2f6a3c01" type="watchface" name="@Strings.AppName" entry="ChanghoCheonmunApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="4.0.0">
+        <iq:products>
+            <!-- 대상 기기 ID는 SDK 기기 정의 내려받기 전 미확인 상태 -->
+            <iq:product id="approachs7047mm"/>
+        </iq:products>
+        <iq:permissions/>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+            <iq:language>kor</iq:language>
+        </iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>

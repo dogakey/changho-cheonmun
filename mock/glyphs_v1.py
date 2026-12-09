@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""요일 일곱 글자(월화수목금토일) 전용 글자 — 훈민정음 해례본 판본체를 바탕으로 직접 설계.
+획은 고른 굵기의 직선, ㅇ은 정원, 모음은 점(아래아식)과 선의 조합. 100×100 칸 기준 좌표.
+render(ch, x, y, size, color) 로 SVG 조각을 만든다. 기기에서는 이 글자들을 비트맵으로 구워 쓴다.
+사용: glyphs.py <출력.svg>  (일곱 글자 견본)"""
+import sys
+
+W = 8.5            # 획 굵기
+DOT = 6.2          # 점 반지름
+
+L = lambda x1, y1, x2, y2: ("L", x1, y1, x2, y2)
+O = lambda cx, cy, r: ("O", cx, cy, r)
+D = lambda cx, cy: ("D", cx, cy)
+
+
+def rieul(x0, x1, y0, y1):
+    ym = (y0 + y1) / 2
+    return [L(x0 - W/2, y0, x1, y0), L(x1, y0, x1, ym), L(x1 + W/2, ym, x0 - W/2, ym), L(x0, ym, x0, y1), L(x0 - W/2, y1, x1 + W/2, y1)]
+
+
+G = {
+    "토": [L(20, 9, 80, 9), L(24, 9, 24, 50), L(24, 30, 76, 30), L(20, 50, 80, 50), D(50, 65), L(8, 80, 92, 80)],
+    "수": [L(50, 7, 17, 54), L(50, 7, 83, 54), L(8, 66, 92, 66), D(50, 84)],
+    "목": [L(24, 7, 76, 7), L(28, 7, 28, 33), L(72, 7, 72, 33), L(24, 33, 76, 33), D(50, 45), L(8, 56, 92, 56),
+           L(22, 71, 78, 71), L(76, 71, 76, 96)],
+    "금": [L(22, 8, 78, 8), L(76, 8, 76, 34), L(8, 49, 92, 49), L(24, 63, 76, 63), L(28, 63, 28, 94), L(72, 63, 72, 94), L(24, 94, 76, 94)],
+    "일": [O(34, 25, 17), L(76, 4, 76, 52)] + rieul(26, 76, 60, 97),
+    "월": [O(31, 16, 11.5), L(8, 36, 56, 36), D(32, 47), L(78, 3, 78, 52), D(65, 22)] + rieul(24, 78, 60, 97),
+    "화": [D(31, 7), L(12, 20, 50, 20), O(31, 41, 12), D(31, 64), L(6, 77, 56, 77), L(76, 5, 76, 96), D(90, 46)],
+}
+
+
+# 숫자 0~9: 같은 판본체 문법(고른 획, 원·타원 기반 곡선, 평평한 획 끝). 60×100 칸 기준.
+DW = 11
+DIG = {
+    "0": [("E", 30, 50, 20, 41)],
+    "1": [("P", "M 17 23 L 33 8 L 33 92")],
+    "2": [("P", "M 10 30 A 20 20 0 1 1 45 43 L 11 91 L 53 91")],
+    "3": [("P", "M 11 22 A 19 19 0 1 1 27 50 A 21 21 0 1 1 9 80")],
+    "4": [("P", "M 41 92 L 41 8 L 7 66 L 55 66")],
+    "5": [("P", "M 51 8 L 15 8 L 12 47 A 22 22 0 1 1 9 84")],
+    "6": [("E", 30, 69, 21, 21), ("P", "M 46 9 Q 12 28 9 69")],
+    "7": [("P", "M 7 8 L 53 8 L 23 92")],
+    "8": [("E", 30, 28, 16, 18), ("E", 30, 70, 21, 22)],
+    "9": [("E", 30, 31, 21, 21), ("P", "M 51 31 Q 48 72 14 91")],
+}
+
+
+def render_digits(text, x, y, height, color="#1f2328", gap=4):
+    """숫자열을 그린다. x는 가운데 기준."""
+    k = height / 100
+    total = len(text) * 60 * k + (len(text) - 1) * gap
+    x0 = x - total / 2
+    o = []
+    for i, ch in enumerate(text):
+        o.append(f'<g transform="translate({x0 + i * (60 * k + gap):.2f} {y}) scale({k})" fill="none" stroke="{color}" stroke-width="{DW}" stroke-linecap="butt">')
+        for e in DIG[ch]:
+            if e[0] == "E":
+                o.append(f'<ellipse cx="{e[1]}" cy="{e[2]}" rx="{e[3]}" ry="{e[4]}"/>')
+            else:
+                o.append(f'<path d="{e[1]}"/>')
+        o.append('</g>')
+    return "".join(o)
+
+
+def render(ch, x, y, size, color="#1f2328"):
+    k = size / 100
+    o = [f'<g transform="translate({x} {y}) scale({k})">']
+    for e in G[ch]:
+        if e[0] == "L":
+            o.append(f'<line x1="{e[1]}" y1="{e[2]}" x2="{e[3]}" y2="{e[4]}" stroke="{color}" stroke-width="{W}" stroke-linecap="butt"/>')
+        elif e[0] == "O":
+            o.append(f'<circle cx="{e[1]}" cy="{e[2]}" r="{e[3]}" fill="none" stroke="{color}" stroke-width="{W}"/>')
+        else:
+            o.append(f'<circle cx="{e[1]}" cy="{e[2]}" r="{DOT}" fill="{color}"/>')
+    o.append('</g>')
+    return "".join(o)
+
+
+if __name__ == "__main__":
+    o = ['<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="780" viewBox="0 0 820 390"><rect width="820" height="390" fill="#EFE9DB"/>']
+    for i, ch in enumerate("월화수목금토일"):
+        col = "#2A55B8" if ch == "토" else "#B3261E" if ch == "일" else "#1f2328"
+        o.append(render(ch, 18 + i * 114, 14, 96, col))
+        o.append(f'<rect x="{30 + i*114}" y="140" width="40" height="40" fill="#FBF8F0" stroke="#b9b2a2" stroke-width=".8"/>')
+        o.append(render(ch, 38 + i * 114, 148, 24, col))
+    for i, d in enumerate("0123456789"):
+        o.append(render_digits(d, 46 + i * 78, 222, 80))
+    o.append(f'<rect x="300" y="330" width="96" height="46" fill="#FBF8F0" stroke="#b9b2a2" stroke-width=".8"/>')
+    o.append(render("토", 305, 339, 28, "#2A55B8") + '<line x1="338" y1="336" x2="338" y2="370" stroke="#b9b2a2" stroke-width=".8"/>' + render_digits("28", 367, 337, 32, gap=3))
+    o.append('</svg>')
+    open(sys.argv[1], "w").write("\n".join(o))
+    print("ok", sys.argv[1])

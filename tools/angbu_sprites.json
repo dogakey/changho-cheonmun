@@ -1,0 +1,183 @@
+{
+  "wd": [
+    {
+      "code": "sun",
+      "char": "일",
+      "file": "angbu_wd_sun.png",
+      "x": 156,
+      "y": 296,
+      "w": 47,
+      "h": 59
+    },
+    {
+      "code": "mon",
+      "char": "월",
+      "file": "angbu_wd_mon.png",
+      "x": 153,
+      "y": 294,
+      "w": 52,
+      "h": 61
+    },
+    {
+      "code": "tue",
+      "char": "화",
+      "file": "angbu_wd_tue.png",
+      "x": 152,
+      "y": 294,
+      "w": 61,
+      "h": 59
+    },
+    {
+      "code": "wed",
+      "char": "수",
+      "file": "angbu_wd_wed.png",
+      "x": 153,
+      "y": 299,
+      "w": 57,
+      "h": 49
+    },
+    {
+      "code": "thu",
+      "char": "목",
+      "file": "angbu_wd_thu.png",
+      "x": 153,
+      "y": 295,
+      "w": 57,
+      "h": 58
+    },
+    {
+      "code": "fri",
+      "char": "금",
+      "file": "angbu_wd_fri.png",
+      "x": 153,
+      "y": 295,
+      "w": 57,
+      "h": 58
+    },
+    {
+      "code": "sat",
+      "char": "토",
+      "file": "angbu_wd_sat.png",
+      "x": 153,
+      "y": 295,
+      "w": 57,
+      "h": 53
+    }
+  ],
+  "d10": [
+    {
+      "digit": 0,
+      "file": "angbu_d10_0.png",
+      "x": 240,
+      "y": 305,
+      "w": 37,
+      "h": 45
+    },
+    {
+      "digit": 1,
+      "file": "angbu_d10_1.png",
+      "x": 248,
+      "y": 307,
+      "w": 19,
+      "h": 42
+    },
+    {
+      "digit": 2,
+      "file": "angbu_d10_2.png",
+      "x": 241,
+      "y": 305,
+      "w": 35,
+      "h": 46
+    },
+    {
+      "digit": 3,
+      "file": "angbu_d10_3.png",
+      "x": 241,
+      "y": 303,
+      "w": 34,
+      "h": 48
+    }
+  ],
+  "d01": [
+    {
+      "digit": 0,
+      "file": "angbu_d01_0.png",
+      "x": 274,
+      "y": 298,
+      "w": 35,
+      "h": 46
+    },
+    {
+      "digit": 1,
+      "file": "angbu_d01_1.png",
+      "x": 281,
+      "y": 300,
+      "w": 19,
+      "h": 42
+    },
+    {
+      "digit": 2,
+      "file": "angbu_d01_2.png",
+      "x": 275,
+      "y": 298,
+      "w": 33,
+      "h": 48
+    },
+    {
+      "digit": 3,
+      "file": "angbu_d01_3.png",
+      "x": 275,
+      "y": 295,
+      "w": 32,
+      "h": 50
+    },
+    {
+      "digit": 4,
+      "file": "angbu_d01_4.png",
+      "x": 274,
+      "y": 298,
+      "w": 34,
+      "h": 43
+    },
+    {
+      "digit": 5,
+      "file": "angbu_d01_5.png",
+      "x": 275,
+      "y": 295,
+      "w": 31,
+      "h": 51
+    },
+    {
+      "digit": 6,
+      "file": "angbu_d01_6.png",
+      "x": 275,
+      "y": 298,
+      "w": 33,
+      "h": 46
+    },
+    {
+      "digit": 7,
+      "file": "angbu_d01_7.png",
+      "x": 276,
+      "y": 293,
+      "w": 33,
+      "h": 50
+    },
+    {
+      "digit": 8,
+      "file": "angbu_d01_8.png",
+      "x": 275,
+      "y": 298,
+      "w": 33,
+      "h": 47
+    },
+    {
+      "digit": 9,
+      "file": "angbu_d01_9.png",
+      "x": 275,
+      "y": 298,
+      "w": 33,
+      "h": 46
+    }
+  ]
+}
