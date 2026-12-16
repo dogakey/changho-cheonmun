@@ -37,4 +37,4 @@ CHROME=chromium python3 tools/bake_assets.py --angbu-only
 
 ## License
 
-Code and artwork: [MIT](LICENSE). Third-party fonts: see [NOTICE.md](NOTICE.md).
+Code and artwork: [GNU GPL v2 or later](LICENSE) (GPL-2.0-or-later). You may share and change it, but versions you distribute must stay open under the same license. Releases up to v1.0.0 were published under MIT. Third-party fonts: see [NOTICE.md](NOTICE.md).

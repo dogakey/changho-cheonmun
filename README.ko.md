@@ -37,4 +37,4 @@ CHROME=chromium python3 tools/bake_assets.py --angbu-only
 
 ## 라이선스
 
-코드와 그림: [MIT](LICENSE). 외부 글꼴: [NOTICE.md](NOTICE.md).
+코드와 그림: [GNU GPL v2 이상](LICENSE)(GPL-2.0-or-later). 자유롭게 나누고 고칠 수 있지만, 고쳐서 배포하는 판도 같은 사용권으로 소스를 공개해야 합니다. v1.0.0까지 공개한 판은 MIT입니다. 외부 글꼴: [NOTICE.md](NOTICE.md).
