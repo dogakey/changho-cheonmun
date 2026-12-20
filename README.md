@@ -11,6 +11,7 @@ An analog watch face for Garmin watches with a 454×454 round AMOLED screen (App
 - **Changho** — a hanji paper window. A hanging scroll shows the weekday and date, and a red seal names the time of day (dawn, morning, midday, dusk, evening, night).
 - **Angbu-ilgu** — the bowl sundial of the Joseon dynasty. The sun moves across the bowl at its real position for your location, between the winter and summer solstice lines. Weekday on the left of the gnomon, date on the right.
 - **Cheonmun** — an astronomical dial with Roman numerals, a ring of the 24 solar terms with the sun's current position, and the moon phase.
+- **12 display languages** — the weekday and the time-of-day seal follow the watch language (Korean, English, Japanese, Chinese simplified and traditional, Spanish, French, German, Italian, Portuguese, Russian, Vietnamese), or a language chosen in the face settings.
 
 Sun and moon positions are computed on the watch from the last known location (Seoul if none). Labels are Korean.
 

@@ -65,7 +65,8 @@ module OrlojRenderer {
         moonBmp as BitmapResource?,
         showSecond as Boolean,
         fontWd as FontResource,
-        fontDig as FontResource
+        fontDig as FontResource,
+        wdBmp as BitmapResource?
     ) as Void {
         var h = localInfo.hour;
         var m = localInfo.min;
@@ -91,11 +92,16 @@ module OrlojRenderer {
         } else if (dow == 1) {
             wdColor = COLOR_SUN_RED;
         }
-        dc.setColor(wdColor, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(
-            WIN_WD_CX, WIN_CY, fontWd, WD_CHARS[wdIdx],
-            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER
-        );
+        if (wdBmp != null) {
+            // 다른 언어 요일: 색까지 구운 비트맵을 요일 칸 가운데에 놓는다
+            dc.drawBitmap(WIN_WD_CX - (wdBmp.getWidth() / 2), WIN_CY - (wdBmp.getHeight() / 2), wdBmp);
+        } else {
+            dc.setColor(wdColor, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(
+                WIN_WD_CX, WIN_CY, fontWd, WD_CHARS[wdIdx],
+                Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER
+            );
+        }
         dc.setColor(COLOR_IVORY, Graphics.COLOR_TRANSPARENT);
         dc.drawText(
             WIN_DAY_CX, WIN_CY, fontDig, localInfo.day.toString(),

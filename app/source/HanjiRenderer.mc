@@ -52,23 +52,58 @@ module HanjiRenderer {
         [ 0.8f, -183.0f ], [ -0.8f, -183.0f ]
     ];
 
-    function timeWordChars(nowMin as Number, srMin as Number, ssMin as Number) as Array<String> {
+    // 때 이름 순서: 새벽녘·아침·한낮·해거름·저녁·한밤 (다른 언어 낙관 비트맵도 같은 순서)
+    function timeWordIndex(nowMin as Number, srMin as Number, ssMin as Number) as Number {
         if (nowMin < srMin + 30) {
-            return [ "새", "벽", "녘" ];
+            return 0;
         }
         if (nowMin < 660) {
-            return [ "아", "침" ];
+            return 1;
         }
         if (nowMin < ssMin - 90) {
-            return [ "한", "낮" ];
+            return 2;
         }
         if (nowMin < ssMin + 30) {
-            return [ "해", "거", "름" ];
+            return 3;
         }
         if (nowMin < 1320) {
-            return [ "저", "녁" ];
+            return 4;
         }
-        return [ "한", "밤" ];
+        return 5;
+    }
+
+    function timeWordChars(nowMin as Number, srMin as Number, ssMin as Number) as Array<String> {
+        switch (timeWordIndex(nowMin, srMin, ssMin)) {
+            case 0: return [ "새", "벽", "녘" ];
+            case 1: return [ "아", "침" ];
+            case 2: return [ "한", "낮" ];
+            case 3: return [ "해", "거", "름" ];
+            case 4: return [ "저", "녁" ];
+            default: return [ "한", "밤" ];
+        }
+    }
+
+    function drawSeal(dc as Dc, nowMin as Number, srMin as Number, ssMin as Number, fontSeal as FontResource) as Void {
+        var word = timeWordChars(nowMin, srMin, ssMin);
+        var n = word.size();
+        var cs = 30.0f;
+        var gap = 3.75f;
+        var pad = 7.5f;
+        var sw = 45;
+        var sh = Math.round((pad * 2.0f + cs * n + gap * (n - 1)).toDouble()).toNumber();
+        var rx = SEAL_NX - (sw / 2);
+        var ry = SEAL_NY - (sh / 2);
+
+        dc.setColor(COLOR_ORANGE, Graphics.COLOR_TRANSPARENT);
+        dc.fillRoundedRectangle(rx, ry, sw, sh, 4);
+        dc.setColor(COLOR_SEAL_TEXT, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(1);
+        dc.drawRoundedRectangle(rx + 4, ry + 4, sw - 8, sh - 8, 2);
+
+        for (var j = 0; j < n; j++) {
+            var cy = Math.round((SEAL_NY - (sh / 2.0f) + pad + j * (cs + gap)).toDouble()).toNumber();
+            dc.drawText(SEAL_NX, cy, fontSeal, word[j], Graphics.TEXT_JUSTIFY_CENTER);
+        }
     }
 
     function drawBinyeoHand(
@@ -109,7 +144,9 @@ module HanjiRenderer {
         showSecond as Boolean,
         fontWd as FontResource,
         fontDig as FontResource,
-        fontSeal as FontResource
+        fontSeal as FontResource,
+        wdBmp as BitmapResource?,
+        sealBmp as BitmapResource?
     ) as Void {
         var h = localInfo.hour;
         var m = localInfo.min;
@@ -126,31 +163,21 @@ module HanjiRenderer {
         var d0 = (localInfo.day / 10).toString();
         var d1 = (localInfo.day % 10).toString();
         dc.setColor(COLOR_INK, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(SCROLL_CX, SCROLL_TOP + 14, fontWd, WD_CHARS[wdIdx], Graphics.TEXT_JUSTIFY_CENTER);
+        if (wdBmp != null) {
+            // 다른 언어 요일: 한글 요일 글자 자리(중심 SCROLL_TOP + 28)에 가운데 맞춤
+            dc.drawBitmap(SCROLL_CX - (wdBmp.getWidth() / 2), SCROLL_TOP + 28 - (wdBmp.getHeight() / 2), wdBmp);
+        } else {
+            dc.drawText(SCROLL_CX, SCROLL_TOP + 14, fontWd, WD_CHARS[wdIdx], Graphics.TEXT_JUSTIFY_CENTER);
+        }
         dc.drawText(SCROLL_CX, SCROLL_TOP + 57, fontDig, d0, Graphics.TEXT_JUSTIFY_CENTER);
         dc.drawText(SCROLL_CX, SCROLL_TOP + 93, fontDig, d1, Graphics.TEXT_JUSTIFY_CENTER);
 
         // 시간대 주홍 낙관 (gen_hanji.py SEAL_K=1.5, 글자 30px)
-        var nowMin = h * 60 + m;
-        var word = timeWordChars(nowMin, srMin, ssMin);
-        var n = word.size();
-        var cs = 30.0f;
-        var gap = 3.75f;
-        var pad = 7.5f;
-        var sw = 45;
-        var sh = Math.round((pad * 2.0f + cs * n + gap * (n - 1)).toDouble()).toNumber();
-        var rx = SEAL_NX - (sw / 2);
-        var ry = SEAL_NY - (sh / 2);
-
-        dc.setColor(COLOR_ORANGE, Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(rx, ry, sw, sh, 4);
-        dc.setColor(COLOR_SEAL_TEXT, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(1);
-        dc.drawRoundedRectangle(rx + 4, ry + 4, sw - 8, sh - 8, 2);
-
-        for (var j = 0; j < n; j++) {
-            var cy = Math.round((SEAL_NY - (sh / 2.0f) + pad + j * (cs + gap)).toDouble()).toNumber();
-            dc.drawText(SEAL_NX, cy, fontSeal, word[j], Graphics.TEXT_JUSTIFY_CENTER);
+        if (sealBmp != null) {
+            // 다른 언어 낙관: 테두리까지 구운 비트맵을 같은 중심에 놓는다
+            dc.drawBitmap(SEAL_NX - (sealBmp.getWidth() / 2), SEAL_NY - (sealBmp.getHeight() / 2), sealBmp);
+        } else {
+            drawSeal(dc, h * 60 + m, srMin, ssMin, fontSeal);
         }
 
         // 시침·분침

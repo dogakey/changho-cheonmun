@@ -1,3 +1,4 @@
+import Toybox.Application.Properties;
 import Toybox.Application.Storage;
 import Toybox.Graphics;
 import Toybox.Lang;
@@ -16,6 +17,8 @@ class ChanghoCheonmunView extends WatchUi.WatchFace {
     // 시험 전용 판 고정 (-1=순환, 0=창호, 1=앙부일구, 2=천문)
     const FORCE_FACE = -1;
     const STORAGE_KEY_NEXT_FACE = "next_face_idx";
+    // 시험용: 0 이상이면 글자 언어를 그 번호로 고정(LangRes 언어 번호)
+    const FORCE_LANG = -1;
 
     private var mFace as Number = FACE_HANJI;
     private var mNextFaceFallback as Number = FACE_HANJI;
@@ -35,6 +38,13 @@ class ChanghoCheonmunView extends WatchUi.WatchFace {
     private var mLoadedAngbuWd as Number = -1;
     private var mLoadedAngbuD10 as Number = -1;
     private var mLoadedAngbuD01 as Number = -1;
+    // 글자 언어(0=한국어). 다른 언어는 요일·낙관을 비트맵으로 그린다
+    private var mLang as Number = 0;
+    private var mLangWdBmp as BitmapResource? = null;
+    private var mLoadedLangWd as Number = -1;
+    private var mSealBmp as BitmapResource? = null;
+    private var mLoadedSeal as Number = -1;
+    private var mAngbuWdPos as Array<Number>? = null;
 
     // 일출·일몰 일별 캐시 (서울 기본값 07:28, 17:15)
     private var mSunCacheKey as Number = -1;
@@ -120,7 +130,102 @@ class ChanghoCheonmunView extends WatchUi.WatchFace {
     }
 
     // 화면이 켜질 때마다 창호 → 앙부일구 → 천문 순서로 다음 판 선택
+    // 설정(0=자동, 1..12=언어 번호+1)이 우선, 자동이면 시계 언어, 목록에 없으면 영어
+    private function resolveLang() as Number {
+        if (FORCE_LANG >= 0 && FORCE_LANG < LangRes.COUNT) {
+            return FORCE_LANG;
+        }
+        try {
+            var p = Properties.getValue("LabelLang");
+            var v = 0;
+            if (p instanceof Number) {
+                v = p as Number;
+            } else if (p instanceof String) {
+                var n = (p as String).toNumber();
+                if (n != null) {
+                    v = n;
+                }
+            }
+            if (v >= 1 && v <= LangRes.COUNT) {
+                return v - 1;
+            }
+        } catch (ex) {
+        }
+        var ds = System.getDeviceSettings();
+        if (!(ds has :systemLanguage)) {
+            return 1;
+        }
+        switch (ds.systemLanguage) {
+            case System.LANGUAGE_KOR: return 0;
+            case System.LANGUAGE_ENG: return 1;
+            case System.LANGUAGE_JPN: return 2;
+            case System.LANGUAGE_CHS: return 3;
+            case System.LANGUAGE_CHT: return 4;
+            case System.LANGUAGE_SPA: return 5;
+            case System.LANGUAGE_FRE: return 6;
+            case System.LANGUAGE_DEU: return 7;
+            case System.LANGUAGE_ITA: return 8;
+            case System.LANGUAGE_POR: return 9;
+            case System.LANGUAGE_RUS: return 10;
+            case System.LANGUAGE_VIE: return 11;
+            default: return 1;
+        }
+    }
+
+    function onSettingsChanged() as Void {
+        updateLang();
+        WatchUi.requestUpdate();
+    }
+
+    private function updateLang() as Void {
+        var lang = resolveLang();
+        if (lang != mLang) {
+            mLang = lang;
+            mLangWdBmp = null;
+            mLoadedLangWd = -1;
+            mSealBmp = null;
+            mLoadedSeal = -1;
+            mAngbuWdBmp = null;
+            mAngbuWdPos = null;
+            mLoadedAngbuWd = -1;
+        }
+    }
+
+    // 창호·천문 판의 다른 언어 요일 비트맵(한국어면 null)
+    private function ensureLangWd(wdIdx as Number) as Void {
+        if (mLang == 0) {
+            mLangWdBmp = null;
+            mLoadedLangWd = -1;
+            return;
+        }
+        var key = (mFace * 1000) + (mLang * 10) + wdIdx;
+        if (mLoadedLangWd == key && mLangWdBmp != null) {
+            return;
+        }
+        mLangWdBmp = null;
+        var rid = (mFace == FACE_HANJI) ? LangRes.hanjiWd(mLang, wdIdx) : LangRes.orlojWd(mLang, wdIdx);
+        mLangWdBmp = WatchUi.loadResource(rid) as BitmapResource;
+        mLoadedLangWd = key;
+    }
+
+    // 창호 판의 다른 언어 낙관 비트맵(한국어면 null)
+    private function ensureSeal(wordIdx as Number) as Void {
+        if (mLang == 0) {
+            mSealBmp = null;
+            mLoadedSeal = -1;
+            return;
+        }
+        var key = (mLang * 10) + wordIdx;
+        if (mLoadedSeal == key && mSealBmp != null) {
+            return;
+        }
+        mSealBmp = null;
+        mSealBmp = WatchUi.loadResource(LangRes.seal(mLang, wordIdx)) as BitmapResource;
+        mLoadedSeal = key;
+    }
+
     private function selectNextFace() as Void {
+        updateLang();
         if (FORCE_FACE >= 0 && FORCE_FACE < FACE_COUNT) {
             mFace = FORCE_FACE;
             ensureFaceResources();
@@ -155,11 +260,16 @@ class ChanghoCheonmunView extends WatchUi.WatchFace {
         mMoonBmp = null;
         mLoadedMoonIdx = -1;
         mAngbuWdBmp = null;
+        mAngbuWdPos = null;
         mAngbuD10Bmp = null;
         mAngbuD01Bmp = null;
         mLoadedAngbuWd = -1;
         mLoadedAngbuD10 = -1;
         mLoadedAngbuD01 = -1;
+        mLangWdBmp = null;
+        mLoadedLangWd = -1;
+        mSealBmp = null;
+        mLoadedSeal = -1;
         mLoadedFace = -1;
     }
 
@@ -185,10 +295,14 @@ class ChanghoCheonmunView extends WatchUi.WatchFace {
     }
 
     private function ensureAngbuBitmaps(wdIdx as Number, d10 as Number, d01 as Number) as Void {
-        if (mLoadedAngbuWd != wdIdx || mAngbuWdBmp == null) {
+        var wdKey = mLang * 10 + wdIdx;
+        if (mLoadedAngbuWd != wdKey || mAngbuWdBmp == null) {
             mAngbuWdBmp = null;
-            mAngbuWdBmp = WatchUi.loadResource(getAngbuWdResourceId(wdIdx)) as BitmapResource;
-            mLoadedAngbuWd = wdIdx;
+            var rid = (mLang == 0) ? getAngbuWdResourceId(wdIdx) : LangRes.angbuWd(mLang, wdIdx);
+            mAngbuWdBmp = WatchUi.loadResource(rid) as BitmapResource;
+            // 위치표 조회는 배열을 새로 만들므로 요일·언어가 바뀔 때만 한다
+            mAngbuWdPos = (mLang == 0) ? null : LangRes.angbuWdPos(mLang, wdIdx);
+            mLoadedAngbuWd = wdKey;
         }
         if (mLoadedAngbuD10 != d10 || mAngbuD10Bmp == null) {
             mAngbuD10Bmp = null;
@@ -262,9 +376,15 @@ class ChanghoCheonmunView extends WatchUi.WatchFace {
         if (mFace == FACE_HANJI) {
             updateSunTimesIfNeeded(now, localInfo);
             if (mFontWd != null && mFontDig != null && mFontSeal != null) {
+                var hWd = (localInfo.day_of_week - 1) % 7;
+                if (hWd < 0) {
+                    hWd += 7;
+                }
+                ensureLangWd(hWd);
+                ensureSeal(HanjiRenderer.timeWordIndex(localInfo.hour * 60 + localInfo.min, mSunriseMin, mSunsetMin));
                 HanjiRenderer.draw(
                     dc, localInfo, mSunriseMin, mSunsetMin, mIsAwake,
-                    mFontWd, mFontDig, mFontSeal
+                    mFontWd, mFontDig, mFontSeal, mLangWdBmp, mSealBmp
                 );
             }
         } else if (mFace == FACE_ANGBU) {
@@ -297,6 +417,7 @@ class ChanghoCheonmunView extends WatchUi.WatchFace {
             AngbuRenderer.draw(
                 dc, localInfo, decDeg, altDeg, latLon[0], mIsAwake,
                 wdIdx, mAngbuWdBmp,
+                mAngbuWdPos,
                 d10, mAngbuD10Bmp,
                 d01, mAngbuD01Bmp
             );
@@ -311,9 +432,14 @@ class ChanghoCheonmunView extends WatchUi.WatchFace {
             var oHr = localInfo.hour.toDouble() + (localInfo.min.toDouble() / 60.0d);
             var oAlt = AstroCalc.sunAltitudeDeg(oHr, oDec, oLatLon[0], oLatLon[1], oTz);
             if (mFontWd != null && mFontDig != null) {
+                var oWd = (localInfo.day_of_week - 1) % 7;
+                if (oWd < 0) {
+                    oWd += 7;
+                }
+                ensureLangWd(oWd);
                 OrlojRenderer.draw(
                     dc, localInfo, sunLong, oAlt, mMoonBmp, mIsAwake,
-                    mFontWd, mFontDig
+                    mFontWd, mFontDig, mLangWdBmp
                 );
             }
         }

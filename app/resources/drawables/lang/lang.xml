@@ -1,0 +1,299 @@
+<drawables>
+    <bitmap id="L01HW0" filename="l01_hw0.png" automaticPalette="false"/>
+    <bitmap id="L01OW0" filename="l01_ow0.png" automaticPalette="false"/>
+    <bitmap id="L01AW0" filename="l01_aw0.png"/>
+    <bitmap id="L01HW1" filename="l01_hw1.png" automaticPalette="false"/>
+    <bitmap id="L01OW1" filename="l01_ow1.png" automaticPalette="false"/>
+    <bitmap id="L01AW1" filename="l01_aw1.png"/>
+    <bitmap id="L01HW2" filename="l01_hw2.png" automaticPalette="false"/>
+    <bitmap id="L01OW2" filename="l01_ow2.png" automaticPalette="false"/>
+    <bitmap id="L01AW2" filename="l01_aw2.png"/>
+    <bitmap id="L01HW3" filename="l01_hw3.png" automaticPalette="false"/>
+    <bitmap id="L01OW3" filename="l01_ow3.png" automaticPalette="false"/>
+    <bitmap id="L01AW3" filename="l01_aw3.png"/>
+    <bitmap id="L01HW4" filename="l01_hw4.png" automaticPalette="false"/>
+    <bitmap id="L01OW4" filename="l01_ow4.png" automaticPalette="false"/>
+    <bitmap id="L01AW4" filename="l01_aw4.png"/>
+    <bitmap id="L01HW5" filename="l01_hw5.png" automaticPalette="false"/>
+    <bitmap id="L01OW5" filename="l01_ow5.png" automaticPalette="false"/>
+    <bitmap id="L01AW5" filename="l01_aw5.png"/>
+    <bitmap id="L01HW6" filename="l01_hw6.png" automaticPalette="false"/>
+    <bitmap id="L01OW6" filename="l01_ow6.png" automaticPalette="false"/>
+    <bitmap id="L01AW6" filename="l01_aw6.png"/>
+    <bitmap id="L01SL0" filename="l01_sl0.png"/>
+    <bitmap id="L01SL1" filename="l01_sl1.png"/>
+    <bitmap id="L01SL2" filename="l01_sl2.png"/>
+    <bitmap id="L01SL3" filename="l01_sl3.png"/>
+    <bitmap id="L01SL4" filename="l01_sl4.png"/>
+    <bitmap id="L01SL5" filename="l01_sl5.png"/>
+    <bitmap id="L02HW0" filename="l02_hw0.png"/>
+    <bitmap id="L02OW0" filename="l02_ow0.png"/>
+    <bitmap id="L02AW0" filename="l02_aw0.png"/>
+    <bitmap id="L02HW1" filename="l02_hw1.png"/>
+    <bitmap id="L02OW1" filename="l02_ow1.png"/>
+    <bitmap id="L02AW1" filename="l02_aw1.png"/>
+    <bitmap id="L02HW2" filename="l02_hw2.png"/>
+    <bitmap id="L02OW2" filename="l02_ow2.png"/>
+    <bitmap id="L02AW2" filename="l02_aw2.png"/>
+    <bitmap id="L02HW3" filename="l02_hw3.png"/>
+    <bitmap id="L02OW3" filename="l02_ow3.png"/>
+    <bitmap id="L02AW3" filename="l02_aw3.png"/>
+    <bitmap id="L02HW4" filename="l02_hw4.png"/>
+    <bitmap id="L02OW4" filename="l02_ow4.png"/>
+    <bitmap id="L02AW4" filename="l02_aw4.png"/>
+    <bitmap id="L02HW5" filename="l02_hw5.png"/>
+    <bitmap id="L02OW5" filename="l02_ow5.png"/>
+    <bitmap id="L02AW5" filename="l02_aw5.png"/>
+    <bitmap id="L02HW6" filename="l02_hw6.png"/>
+    <bitmap id="L02OW6" filename="l02_ow6.png"/>
+    <bitmap id="L02AW6" filename="l02_aw6.png"/>
+    <bitmap id="L02SL0" filename="l02_sl0.png"/>
+    <bitmap id="L02SL1" filename="l02_sl1.png"/>
+    <bitmap id="L02SL2" filename="l02_sl2.png"/>
+    <bitmap id="L02SL3" filename="l02_sl3.png"/>
+    <bitmap id="L02SL4" filename="l02_sl4.png"/>
+    <bitmap id="L02SL5" filename="l02_sl5.png"/>
+    <bitmap id="L03HW0" filename="l03_hw0.png"/>
+    <bitmap id="L03OW0" filename="l03_ow0.png"/>
+    <bitmap id="L03AW0" filename="l03_aw0.png"/>
+    <bitmap id="L03HW1" filename="l03_hw1.png"/>
+    <bitmap id="L03OW1" filename="l03_ow1.png"/>
+    <bitmap id="L03AW1" filename="l03_aw1.png"/>
+    <bitmap id="L03HW2" filename="l03_hw2.png"/>
+    <bitmap id="L03OW2" filename="l03_ow2.png"/>
+    <bitmap id="L03AW2" filename="l03_aw2.png"/>
+    <bitmap id="L03HW3" filename="l03_hw3.png"/>
+    <bitmap id="L03OW3" filename="l03_ow3.png"/>
+    <bitmap id="L03AW3" filename="l03_aw3.png"/>
+    <bitmap id="L03HW4" filename="l03_hw4.png"/>
+    <bitmap id="L03OW4" filename="l03_ow4.png"/>
+    <bitmap id="L03AW4" filename="l03_aw4.png"/>
+    <bitmap id="L03HW5" filename="l03_hw5.png"/>
+    <bitmap id="L03OW5" filename="l03_ow5.png"/>
+    <bitmap id="L03AW5" filename="l03_aw5.png"/>
+    <bitmap id="L03HW6" filename="l03_hw6.png"/>
+    <bitmap id="L03OW6" filename="l03_ow6.png"/>
+    <bitmap id="L03AW6" filename="l03_aw6.png"/>
+    <bitmap id="L03SL0" filename="l03_sl0.png"/>
+    <bitmap id="L03SL1" filename="l03_sl1.png"/>
+    <bitmap id="L03SL2" filename="l03_sl2.png"/>
+    <bitmap id="L03SL3" filename="l03_sl3.png"/>
+    <bitmap id="L03SL4" filename="l03_sl4.png"/>
+    <bitmap id="L03SL5" filename="l03_sl5.png"/>
+    <bitmap id="L04HW0" filename="l04_hw0.png"/>
+    <bitmap id="L04OW0" filename="l04_ow0.png"/>
+    <bitmap id="L04AW0" filename="l04_aw0.png"/>
+    <bitmap id="L04HW1" filename="l04_hw1.png"/>
+    <bitmap id="L04OW1" filename="l04_ow1.png"/>
+    <bitmap id="L04AW1" filename="l04_aw1.png"/>
+    <bitmap id="L04HW2" filename="l04_hw2.png"/>
+    <bitmap id="L04OW2" filename="l04_ow2.png"/>
+    <bitmap id="L04AW2" filename="l04_aw2.png"/>
+    <bitmap id="L04HW3" filename="l04_hw3.png"/>
+    <bitmap id="L04OW3" filename="l04_ow3.png"/>
+    <bitmap id="L04AW3" filename="l04_aw3.png"/>
+    <bitmap id="L04HW4" filename="l04_hw4.png"/>
+    <bitmap id="L04OW4" filename="l04_ow4.png"/>
+    <bitmap id="L04AW4" filename="l04_aw4.png"/>
+    <bitmap id="L04HW5" filename="l04_hw5.png"/>
+    <bitmap id="L04OW5" filename="l04_ow5.png"/>
+    <bitmap id="L04AW5" filename="l04_aw5.png"/>
+    <bitmap id="L04HW6" filename="l04_hw6.png"/>
+    <bitmap id="L04OW6" filename="l04_ow6.png"/>
+    <bitmap id="L04AW6" filename="l04_aw6.png"/>
+    <bitmap id="L04SL0" filename="l04_sl0.png"/>
+    <bitmap id="L04SL1" filename="l04_sl1.png"/>
+    <bitmap id="L04SL2" filename="l04_sl2.png"/>
+    <bitmap id="L04SL3" filename="l04_sl3.png"/>
+    <bitmap id="L04SL4" filename="l04_sl4.png"/>
+    <bitmap id="L04SL5" filename="l04_sl5.png"/>
+    <bitmap id="L05HW0" filename="l05_hw0.png" automaticPalette="false"/>
+    <bitmap id="L05OW0" filename="l05_ow0.png" automaticPalette="false"/>
+    <bitmap id="L05AW0" filename="l05_aw0.png"/>
+    <bitmap id="L05HW1" filename="l05_hw1.png" automaticPalette="false"/>
+    <bitmap id="L05OW1" filename="l05_ow1.png" automaticPalette="false"/>
+    <bitmap id="L05AW1" filename="l05_aw1.png"/>
+    <bitmap id="L05HW2" filename="l05_hw2.png" automaticPalette="false"/>
+    <bitmap id="L05OW2" filename="l05_ow2.png" automaticPalette="false"/>
+    <bitmap id="L05AW2" filename="l05_aw2.png"/>
+    <bitmap id="L05HW3" filename="l05_hw3.png" automaticPalette="false"/>
+    <bitmap id="L05OW3" filename="l05_ow3.png" automaticPalette="false"/>
+    <bitmap id="L05AW3" filename="l05_aw3.png"/>
+    <bitmap id="L05HW4" filename="l05_hw4.png" automaticPalette="false"/>
+    <bitmap id="L05OW4" filename="l05_ow4.png" automaticPalette="false"/>
+    <bitmap id="L05AW4" filename="l05_aw4.png"/>
+    <bitmap id="L05HW5" filename="l05_hw5.png" automaticPalette="false"/>
+    <bitmap id="L05OW5" filename="l05_ow5.png" automaticPalette="false"/>
+    <bitmap id="L05AW5" filename="l05_aw5.png"/>
+    <bitmap id="L05HW6" filename="l05_hw6.png" automaticPalette="false"/>
+    <bitmap id="L05OW6" filename="l05_ow6.png" automaticPalette="false"/>
+    <bitmap id="L05AW6" filename="l05_aw6.png"/>
+    <bitmap id="L05SL0" filename="l05_sl0.png"/>
+    <bitmap id="L05SL1" filename="l05_sl1.png"/>
+    <bitmap id="L05SL2" filename="l05_sl2.png"/>
+    <bitmap id="L05SL3" filename="l05_sl3.png"/>
+    <bitmap id="L05SL4" filename="l05_sl4.png"/>
+    <bitmap id="L05SL5" filename="l05_sl5.png"/>
+    <bitmap id="L06HW0" filename="l06_hw0.png" automaticPalette="false"/>
+    <bitmap id="L06OW0" filename="l06_ow0.png" automaticPalette="false"/>
+    <bitmap id="L06AW0" filename="l06_aw0.png"/>
+    <bitmap id="L06HW1" filename="l06_hw1.png" automaticPalette="false"/>
+    <bitmap id="L06OW1" filename="l06_ow1.png" automaticPalette="false"/>
+    <bitmap id="L06AW1" filename="l06_aw1.png"/>
+    <bitmap id="L06HW2" filename="l06_hw2.png" automaticPalette="false"/>
+    <bitmap id="L06OW2" filename="l06_ow2.png" automaticPalette="false"/>
+    <bitmap id="L06AW2" filename="l06_aw2.png"/>
+    <bitmap id="L06HW3" filename="l06_hw3.png" automaticPalette="false"/>
+    <bitmap id="L06OW3" filename="l06_ow3.png" automaticPalette="false"/>
+    <bitmap id="L06AW3" filename="l06_aw3.png"/>
+    <bitmap id="L06HW4" filename="l06_hw4.png" automaticPalette="false"/>
+    <bitmap id="L06OW4" filename="l06_ow4.png" automaticPalette="false"/>
+    <bitmap id="L06AW4" filename="l06_aw4.png"/>
+    <bitmap id="L06HW5" filename="l06_hw5.png" automaticPalette="false"/>
+    <bitmap id="L06OW5" filename="l06_ow5.png" automaticPalette="false"/>
+    <bitmap id="L06AW5" filename="l06_aw5.png"/>
+    <bitmap id="L06HW6" filename="l06_hw6.png" automaticPalette="false"/>
+    <bitmap id="L06OW6" filename="l06_ow6.png" automaticPalette="false"/>
+    <bitmap id="L06AW6" filename="l06_aw6.png"/>
+    <bitmap id="L06SL0" filename="l06_sl0.png"/>
+    <bitmap id="L06SL1" filename="l06_sl1.png"/>
+    <bitmap id="L06SL2" filename="l06_sl2.png"/>
+    <bitmap id="L06SL3" filename="l06_sl3.png"/>
+    <bitmap id="L06SL4" filename="l06_sl4.png"/>
+    <bitmap id="L06SL5" filename="l06_sl5.png"/>
+    <bitmap id="L07HW0" filename="l07_hw0.png" automaticPalette="false"/>
+    <bitmap id="L07OW0" filename="l07_ow0.png" automaticPalette="false"/>
+    <bitmap id="L07AW0" filename="l07_aw0.png"/>
+    <bitmap id="L07HW1" filename="l07_hw1.png" automaticPalette="false"/>
+    <bitmap id="L07OW1" filename="l07_ow1.png" automaticPalette="false"/>
+    <bitmap id="L07AW1" filename="l07_aw1.png"/>
+    <bitmap id="L07HW2" filename="l07_hw2.png" automaticPalette="false"/>
+    <bitmap id="L07OW2" filename="l07_ow2.png" automaticPalette="false"/>
+    <bitmap id="L07AW2" filename="l07_aw2.png"/>
+    <bitmap id="L07HW3" filename="l07_hw3.png" automaticPalette="false"/>
+    <bitmap id="L07OW3" filename="l07_ow3.png" automaticPalette="false"/>
+    <bitmap id="L07AW3" filename="l07_aw3.png"/>
+    <bitmap id="L07HW4" filename="l07_hw4.png" automaticPalette="false"/>
+    <bitmap id="L07OW4" filename="l07_ow4.png" automaticPalette="false"/>
+    <bitmap id="L07AW4" filename="l07_aw4.png"/>
+    <bitmap id="L07HW5" filename="l07_hw5.png" automaticPalette="false"/>
+    <bitmap id="L07OW5" filename="l07_ow5.png" automaticPalette="false"/>
+    <bitmap id="L07AW5" filename="l07_aw5.png"/>
+    <bitmap id="L07HW6" filename="l07_hw6.png" automaticPalette="false"/>
+    <bitmap id="L07OW6" filename="l07_ow6.png" automaticPalette="false"/>
+    <bitmap id="L07AW6" filename="l07_aw6.png"/>
+    <bitmap id="L07SL0" filename="l07_sl0.png"/>
+    <bitmap id="L07SL1" filename="l07_sl1.png"/>
+    <bitmap id="L07SL2" filename="l07_sl2.png"/>
+    <bitmap id="L07SL3" filename="l07_sl3.png"/>
+    <bitmap id="L07SL4" filename="l07_sl4.png"/>
+    <bitmap id="L07SL5" filename="l07_sl5.png"/>
+    <bitmap id="L08HW0" filename="l08_hw0.png" automaticPalette="false"/>
+    <bitmap id="L08OW0" filename="l08_ow0.png" automaticPalette="false"/>
+    <bitmap id="L08AW0" filename="l08_aw0.png"/>
+    <bitmap id="L08HW1" filename="l08_hw1.png" automaticPalette="false"/>
+    <bitmap id="L08OW1" filename="l08_ow1.png" automaticPalette="false"/>
+    <bitmap id="L08AW1" filename="l08_aw1.png"/>
+    <bitmap id="L08HW2" filename="l08_hw2.png" automaticPalette="false"/>
+    <bitmap id="L08OW2" filename="l08_ow2.png" automaticPalette="false"/>
+    <bitmap id="L08AW2" filename="l08_aw2.png"/>
+    <bitmap id="L08HW3" filename="l08_hw3.png" automaticPalette="false"/>
+    <bitmap id="L08OW3" filename="l08_ow3.png" automaticPalette="false"/>
+    <bitmap id="L08AW3" filename="l08_aw3.png"/>
+    <bitmap id="L08HW4" filename="l08_hw4.png" automaticPalette="false"/>
+    <bitmap id="L08OW4" filename="l08_ow4.png" automaticPalette="false"/>
+    <bitmap id="L08AW4" filename="l08_aw4.png"/>
+    <bitmap id="L08HW5" filename="l08_hw5.png" automaticPalette="false"/>
+    <bitmap id="L08OW5" filename="l08_ow5.png" automaticPalette="false"/>
+    <bitmap id="L08AW5" filename="l08_aw5.png"/>
+    <bitmap id="L08HW6" filename="l08_hw6.png" automaticPalette="false"/>
+    <bitmap id="L08OW6" filename="l08_ow6.png" automaticPalette="false"/>
+    <bitmap id="L08AW6" filename="l08_aw6.png"/>
+    <bitmap id="L08SL0" filename="l08_sl0.png"/>
+    <bitmap id="L08SL1" filename="l08_sl1.png"/>
+    <bitmap id="L08SL2" filename="l08_sl2.png"/>
+    <bitmap id="L08SL3" filename="l08_sl3.png"/>
+    <bitmap id="L08SL4" filename="l08_sl4.png"/>
+    <bitmap id="L08SL5" filename="l08_sl5.png"/>
+    <bitmap id="L09HW0" filename="l09_hw0.png" automaticPalette="false"/>
+    <bitmap id="L09OW0" filename="l09_ow0.png" automaticPalette="false"/>
+    <bitmap id="L09AW0" filename="l09_aw0.png"/>
+    <bitmap id="L09HW1" filename="l09_hw1.png" automaticPalette="false"/>
+    <bitmap id="L09OW1" filename="l09_ow1.png" automaticPalette="false"/>
+    <bitmap id="L09AW1" filename="l09_aw1.png"/>
+    <bitmap id="L09HW2" filename="l09_hw2.png" automaticPalette="false"/>
+    <bitmap id="L09OW2" filename="l09_ow2.png" automaticPalette="false"/>
+    <bitmap id="L09AW2" filename="l09_aw2.png"/>
+    <bitmap id="L09HW3" filename="l09_hw3.png" automaticPalette="false"/>
+    <bitmap id="L09OW3" filename="l09_ow3.png" automaticPalette="false"/>
+    <bitmap id="L09AW3" filename="l09_aw3.png"/>
+    <bitmap id="L09HW4" filename="l09_hw4.png" automaticPalette="false"/>
+    <bitmap id="L09OW4" filename="l09_ow4.png" automaticPalette="false"/>
+    <bitmap id="L09AW4" filename="l09_aw4.png"/>
+    <bitmap id="L09HW5" filename="l09_hw5.png" automaticPalette="false"/>
+    <bitmap id="L09OW5" filename="l09_ow5.png" automaticPalette="false"/>
+    <bitmap id="L09AW5" filename="l09_aw5.png"/>
+    <bitmap id="L09HW6" filename="l09_hw6.png" automaticPalette="false"/>
+    <bitmap id="L09OW6" filename="l09_ow6.png" automaticPalette="false"/>
+    <bitmap id="L09AW6" filename="l09_aw6.png"/>
+    <bitmap id="L09SL0" filename="l09_sl0.png"/>
+    <bitmap id="L09SL1" filename="l09_sl1.png"/>
+    <bitmap id="L09SL2" filename="l09_sl2.png"/>
+    <bitmap id="L09SL3" filename="l09_sl3.png"/>
+    <bitmap id="L09SL4" filename="l09_sl4.png"/>
+    <bitmap id="L09SL5" filename="l09_sl5.png"/>
+    <bitmap id="L10HW0" filename="l10_hw0.png" automaticPalette="false"/>
+    <bitmap id="L10OW0" filename="l10_ow0.png" automaticPalette="false"/>
+    <bitmap id="L10AW0" filename="l10_aw0.png"/>
+    <bitmap id="L10HW1" filename="l10_hw1.png" automaticPalette="false"/>
+    <bitmap id="L10OW1" filename="l10_ow1.png" automaticPalette="false"/>
+    <bitmap id="L10AW1" filename="l10_aw1.png"/>
+    <bitmap id="L10HW2" filename="l10_hw2.png" automaticPalette="false"/>
+    <bitmap id="L10OW2" filename="l10_ow2.png" automaticPalette="false"/>
+    <bitmap id="L10AW2" filename="l10_aw2.png"/>
+    <bitmap id="L10HW3" filename="l10_hw3.png" automaticPalette="false"/>
+    <bitmap id="L10OW3" filename="l10_ow3.png" automaticPalette="false"/>
+    <bitmap id="L10AW3" filename="l10_aw3.png"/>
+    <bitmap id="L10HW4" filename="l10_hw4.png" automaticPalette="false"/>
+    <bitmap id="L10OW4" filename="l10_ow4.png" automaticPalette="false"/>
+    <bitmap id="L10AW4" filename="l10_aw4.png"/>
+    <bitmap id="L10HW5" filename="l10_hw5.png" automaticPalette="false"/>
+    <bitmap id="L10OW5" filename="l10_ow5.png" automaticPalette="false"/>
+    <bitmap id="L10AW5" filename="l10_aw5.png"/>
+    <bitmap id="L10HW6" filename="l10_hw6.png" automaticPalette="false"/>
+    <bitmap id="L10OW6" filename="l10_ow6.png" automaticPalette="false"/>
+    <bitmap id="L10AW6" filename="l10_aw6.png"/>
+    <bitmap id="L10SL0" filename="l10_sl0.png"/>
+    <bitmap id="L10SL1" filename="l10_sl1.png"/>
+    <bitmap id="L10SL2" filename="l10_sl2.png"/>
+    <bitmap id="L10SL3" filename="l10_sl3.png"/>
+    <bitmap id="L10SL4" filename="l10_sl4.png"/>
+    <bitmap id="L10SL5" filename="l10_sl5.png"/>
+    <bitmap id="L11HW0" filename="l11_hw0.png" automaticPalette="false"/>
+    <bitmap id="L11OW0" filename="l11_ow0.png" automaticPalette="false"/>
+    <bitmap id="L11AW0" filename="l11_aw0.png"/>
+    <bitmap id="L11HW1" filename="l11_hw1.png" automaticPalette="false"/>
+    <bitmap id="L11OW1" filename="l11_ow1.png" automaticPalette="false"/>
+    <bitmap id="L11AW1" filename="l11_aw1.png"/>
+    <bitmap id="L11HW2" filename="l11_hw2.png" automaticPalette="false"/>
+    <bitmap id="L11OW2" filename="l11_ow2.png" automaticPalette="false"/>
+    <bitmap id="L11AW2" filename="l11_aw2.png"/>
+    <bitmap id="L11HW3" filename="l11_hw3.png" automaticPalette="false"/>
+    <bitmap id="L11OW3" filename="l11_ow3.png" automaticPalette="false"/>
+    <bitmap id="L11AW3" filename="l11_aw3.png"/>
+    <bitmap id="L11HW4" filename="l11_hw4.png" automaticPalette="false"/>
+    <bitmap id="L11OW4" filename="l11_ow4.png" automaticPalette="false"/>
+    <bitmap id="L11AW4" filename="l11_aw4.png"/>
+    <bitmap id="L11HW5" filename="l11_hw5.png" automaticPalette="false"/>
+    <bitmap id="L11OW5" filename="l11_ow5.png" automaticPalette="false"/>
+    <bitmap id="L11AW5" filename="l11_aw5.png"/>
+    <bitmap id="L11HW6" filename="l11_hw6.png" automaticPalette="false"/>
+    <bitmap id="L11OW6" filename="l11_ow6.png" automaticPalette="false"/>
+    <bitmap id="L11AW6" filename="l11_aw6.png"/>
+    <bitmap id="L11SL0" filename="l11_sl0.png"/>
+    <bitmap id="L11SL1" filename="l11_sl1.png"/>
+    <bitmap id="L11SL2" filename="l11_sl2.png"/>
+    <bitmap id="L11SL3" filename="l11_sl3.png"/>
+    <bitmap id="L11SL4" filename="l11_sl4.png"/>
+    <bitmap id="L11SL5" filename="l11_sl5.png"/>
+</drawables>

@@ -265,6 +265,7 @@ module AngbuRenderer {
         showSecond as Boolean,
         wdIdx as Number,
         bmpWd as BitmapResource?,
+        wdPos as Array<Number>?,
         d10 as Number,
         bmpD10 as BitmapResource?,
         d01 as Number,
@@ -283,7 +284,8 @@ module AngbuRenderer {
 
         // 요일·날짜 구면 비트맵
         if (bmpWd != null) {
-            var wp = WD_POS[wdIdx];
+            // 다른 언어 요일은 스프라이트마다 위치가 달라 LangRes 위치표를 받는다
+            var wp = (wdPos != null) ? wdPos : WD_POS[wdIdx];
             dc.drawBitmap(wp[0], wp[1], bmpWd);
         }
         if (bmpD10 != null) {
